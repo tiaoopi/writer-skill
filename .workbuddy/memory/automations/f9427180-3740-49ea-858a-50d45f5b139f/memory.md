@@ -43,3 +43,9 @@
 - 沙箱外 `git push origin main` 一次成功（c0da096..a5536cd main -> main）。
 - sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功。
 - 经验延续：沙箱内 push 必挂起，遇到直接停止并在沙箱外补推，不要等待。
+
+## 2026-12-08 22:45
+- sync_skills.py：5 个技能内容均无变化（README 表未变），仅遗留记忆文件改动触发 commit c9daae4（2 files, +11）；内置 push 因代理 7890 未运行快速失败（2s，未挂起，好于历史挂起）。
+- 补推：沙箱外探测 proxy7890=000 / direct=200；默认配置 push 失败后，用 `git -c http.https://github.com.proxy= push origin main`（清空 URL 作用域代理走直连）+ `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never` 一次成功（a5536cd..c9daae4 main -> main）。最终 worktree clean，main 与 origin/main 一致。
+- sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功（LIB_EXIT=0），无需沙箱外重跑。
+- 新经验：代理软件未运行时，沙箱内全网不可达（curl 000），沙箱外直连 200；补推最稳做法是「先探测 → 默认 push → 失败则清空 `http.https://github.com.proxy` 走直连」，用 `timeout 90` 包裹脚本可避免内置 push 无限挂起。
