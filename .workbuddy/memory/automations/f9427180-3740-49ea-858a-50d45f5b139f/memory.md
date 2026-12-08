@@ -37,3 +37,9 @@
 - sync_skills.py：5 个技能均无变化，仅 README 时间戳改动，commit c0da096 创建成功；脚本内置 push 失败（代理 127.0.0.1:7890 连不上）。
 - 新情况：本机代理软件（7890）未运行，但 github.com 直连可通（curl 200）。代理配置在 ~/.gitconfig 的 `http.https://github.com.proxy`（URL 作用域），普通 `-c http.proxy=` 覆盖不掉，须用 `git -c http.https://github.com.proxy= push origin main`。沙箱外一次推送成功（745c30f..c0da096）。
 - sync_library.py：5 个技能全部无变化跳过。沙箱内一次成功。
+
+## 2026-10-24 06:43
+- sync_skills.py：5 个技能内容均无变化（README 表内容未变），仅记忆文件改动，commit a5536cd 创建成功；沙箱内 push 照例挂起（1m49s 后手动停止）。
+- 沙箱外 `git push origin main` 一次成功（c0da096..a5536cd main -> main）。
+- sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功。
+- 经验延续：沙箱内 push 必挂起，遇到直接停止并在沙箱外补推，不要等待。
