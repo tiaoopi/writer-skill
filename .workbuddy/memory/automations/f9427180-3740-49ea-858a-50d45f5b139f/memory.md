@@ -49,3 +49,9 @@
 - 补推：沙箱外探测 proxy7890=000 / direct=200；默认配置 push 失败后，用 `git -c http.https://github.com.proxy= push origin main`（清空 URL 作用域代理走直连）+ `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never` 一次成功（a5536cd..c9daae4 main -> main）。最终 worktree clean，main 与 origin/main 一致。
 - sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功（LIB_EXIT=0），无需沙箱外重跑。
 - 新经验：代理软件未运行时，沙箱内全网不可达（curl 000），沙箱外直连 200；补推最稳做法是「先探测 → 默认 push → 失败则清空 `http.https://github.com.proxy` 走直连」，用 `timeout 90` 包裹脚本可避免内置 push 无限挂起。
+
+## 2026-12-09 07:12
+- sync_skills.py：5 个技能内容均无变化，仅新增 .workbuddy/memory/2026-12-08.md（+ README）触发 commit 1a08dda（2 files, +13）；内置 push 因代理 7890 未运行快速失败（约 6s，未挂起）。
+- 补推：沙箱外探测 proxy7890=000 / direct=200；用 `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never git -c http.https://github.com.proxy= push origin main` 一次成功（c9daae4..1a08dda main -> main）；校验 worktree clean、main 与 origin/main 一致。
+- sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功（LIB_EXIT=0），无需沙箱外重跑。
+- 可直接沿用上次固化的补推流程，无需 extra 探测之外的额外尝试。
