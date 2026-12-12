@@ -61,3 +61,9 @@
 - 补推：沙箱外探测 proxy7890=000 / direct=200；清空 URL 作用域代理直连。首次 push 遇 21s 超时 / Connection reset（瞬时抖动），`git ls-remote` 直连正常（remote HEAD 仍 1a08dda）；重试一次后 push 成功（1a08dda..c2d3576 main -> main）。校验 worktree clean、local==origin/main==c2d3576。
 - 新经验：直连 push 偶发瞬时超时/reset，勿急着重试多次；先用 `git -c http.https://github.com.proxy= -c http.proxy= ls-remote origin HEAD` 验证读通道正常，再重试 push 通常即成功。
 - sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功（LIB_EXIT=0），无需沙箱外重跑。
+
+## 2026-12-12 08:05
+- sync_skills.py：5 个技能内容均无变化，仅新增 .workbuddy/memory/2026-12-11.md 触发 commit a662898（2 files, +11）；内置 push 因代理 7890 未运行快速失败（约 3s，未挂起）。
+- 补推：沙箱外 proxy7890=000 / direct 抖动（时 200 时 000）；`ls-remote` 读通道正常（remote HEAD c2d3576），直连 push 前两次连接 21s 超时，第 3 次成功（c2d3576..a662898 main -> main）。校验 worktree clean、local==origin/main==a662898。
+- sync_library.py：5 个技能全部无变化跳过，沙箱内一次成功（LIB_EXIT=0），无需沙箱外重跑。
+- 新经验：本机直连极不稳定时 write 通道会连续超时，`ls-remote` 通不代表 push 立即通；清空 URL 作用域代理后循环重试约 3 次通常成功。代理 7890 持续未运行，继续走直连。
